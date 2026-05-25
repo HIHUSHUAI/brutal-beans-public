@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRUTAL BEANS — 粗野咖啡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Anton&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f2ede6;
+    --ink: #1a1a1a;
+    --coffee: #3d2b1f;
+    --acid: #d4ff00;
+    --red: #ff2d20;
+    --orange: #ff6b00;
+    --blue: #0047ff;
+    --border: 3px solid var(--ink);
+    --border-thick: 6px solid var(--ink);
+  }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Space Mono', 'Courier New', monospace;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ===== MARQUEE ===== */
+  .marquee-bar {
+    background: var(--ink);
+    color: var(--acid);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    letter-spacing: 0.08em;
+    padding: 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-bottom: var(--border-thick);
+    border-color: var(--red);
+  }
+  .marquee-bar span {
+    display: inline-block;
+    animation: marquee 18s linear infinite;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: var(--border);
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .nav-logo {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links {
+    display: flex;
+    gap: 0;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 8px 16px;
+    border: var(--border);
+    margin-left: -3px;
+    transition: background 0.1s, color 0.1s;
+  }
+  .nav-links a:hover,
+  .nav-links a:focus-visible {
+    background: var(--ink);
+    color: var(--acid);
+    outline: none;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 85vh;
+    border-bottom: var(--border-thick);
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(32px, 6vw, 80px);
+    border-right: var(--border);
+    background: var(--bg);
+  }
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--red);
+    margin-bottom: 16px;
+    display: inline-block;
+    border: 2px solid var(--red);
+    padding: 4px 12px;
+    width: fit-content;
+  }
+  .hero h1 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    line-height: 0.9;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .hero h1 .strike {
+    text-decoration: line-through;
+    text-decoration-thickness: 6px;
+    text-decoration-color: var(--red);
+  }
+  .hero h1 .acid {
+    color: var(--bg);
+    background: var(--ink);
+    padding: 0 8px;
+  }
+  .hero-sub {
+    font-size: clamp(0.85rem, 1.5vw, 1rem);
+    max-width: 40ch;
+    margin: 24px 0 32px;
+    color: var(--coffee);
+    line-height: 1.7;
+  }
+  .btn {
+    display: inline-block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 36px;
+    border: var(--border);
+    background: var(--ink);
+    color: var(--acid);
+    cursor: pointer;
+    transition: background 0.1s, color 0.1s, transform 0.1s;
+    width: fit-content;
+  }
+  .btn:hover,
+  .btn:focus-visible {
+    background: var(--red);
+    color: #fff;
+    transform: translate(4px, -4px);
+    box-shadow: -4px 4px 0 var(--ink);
+    outline: none;
+  }
+  .btn:active { transform: translate(2px, -2px); box-shadow: -2px 2px 0 var(--ink); }
+
+  .hero-right {
+    background: var(--coffee);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right .giant-text {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(6rem, 15vw, 14rem);
+    color: var(--acid);
+    opacity: 0.15;
+    line-height: 0.8;
+    user-select: none;
+    pointer-events: none;
+    position: absolute;
+    transform: rotate(-5deg);
+  }
+  .hero-right .coffee-cup {
+    font-size: clamp(6rem, 12vw, 10rem);
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(8px 8px 0 rgba(0,0,0,0.3));
+  }
+
+  /* ===== SECTION HEADERS ===== */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 40px 24px 20px;
+    border-bottom: var(--border);
+  }
+  .section-header h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .section-header .line {
+    flex: 1;
+    height: 6px;
+    background: var(--ink);
+  }
+  .section-header .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--red);
+    border: var(--border);
+    padding: 4px 12px;
+  }
+
+  /* ===== PRODUCTS ===== */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .product-card {
+    border-right: var(--border);
+    border-bottom: var(--border);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.15s;
+  }
+  .product-card:nth-child(3n) { border-right: none; }
+  .product-card:hover { background: var(--ink); }
+  .product-card:hover .product-info { color: var(--bg); }
+  .product-card:hover .product-name { color: var(--acid); }
+  .product-card:hover .product-price { color: var(--red); background: var(--bg); }
+
+  .product-visual {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: var(--border);
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-visual .bg-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background: repeating-linear-gradient(
+      45deg,
+      var(--ink),
+      var(--ink) 4px,
+      transparent 4px,
+      transparent 12px
+    );
+  }
+  .product-info {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: color 0.15s;
+  }
+  .product-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.15s;
+  }
+  .product-desc {
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--coffee);
+    flex: 1;
+  }
+  .product-card:hover .product-desc { color: var(--bg); opacity: 0.7; }
+  .product-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.04em;
+    border: 2px solid var(--ink);
+    padding: 4px 14px;
+    width: fit-content;
+    transition: all 0.15s;
+  }
+
+  /* ===== STORY ===== */
+  .story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: var(--border-thick);
+  }
+  .story-left {
+    padding: clamp(32px, 6vw, 80px);
+    border-right: var(--border);
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .story-left h3 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .story-left h3 .hl { color: var(--acid); }
+  .story-left p {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    max-width: 50ch;
+    opacity: 0.85;
+  }
+  .story-left .big-quote {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 0.9;
+    color: var(--red);
+    margin-top: 32px;
+    text-transform: uppercase;
+  }
+  .story-right {
+    background: var(--orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .story-right .stamp {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(4rem, 8vw, 7rem);
+    color: var(--ink);
+    opacity: 0.2;
+    transform: rotate(12deg);
+    border: 8px solid var(--ink);
+    padding: 20px 40px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* ===== STATS BAR ===== */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: var(--border);
+  }
+  .stat {
+    padding: 32px 24px;
+    text-align: center;
+    border-right: var(--border);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+    color: var(--red);
+  }
+  .stat-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 8px;
+    color: var(--coffee);
+  }
+
+  /* ===== CONTACT ===== */
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: var(--border-thick);
+  }
+  .contact-left {
+    padding: clamp(32px, 6vw, 80px);
+    border-right: var(--border);
+  }
+  .contact-left h3 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+    font-size: 0.85rem;
+  }
+  .contact-item .icon {
+    font-size: 1.5rem;
+    min-width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--border);
+    background: var(--ink);
+    color: var(--acid);
+  }
+  .contact-item strong {
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .contact-right {
+    background: var(--acid);
+    padding: clamp(32px, 6vw, 80px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .contact-right h3 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+  .newsletter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .newsletter-form input {
+    flex: 1;
+    min-width: 200px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+    padding: 14px 16px;
+    border: var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    outline: none;
+  }
+  .newsletter-form input:focus { background: #fff; }
+  .newsletter-form button {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border: var(--border);
+    margin-left: -3px;
+    background: var(--ink);
+    color: var(--acid);
+    cursor: pointer;
+    transition: background 0.1s;
+  }
+  .newsletter-form button:hover,
+  .newsletter-form button:focus-visible {
+    background: var(--red);
+    color: #fff;
+    outline: none;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    padding: 40px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--coffee);
+  }
+  footer .footer-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  footer .footer-links a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  footer .footer-links a:hover { color: var(--red); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .hero {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+    .hero-left {
+      border-right: none;
+      border-bottom: var(--border);
+      padding: 40px 24px;
+    }
+    .hero-right {
+      height: 280px;
+    }
+    .products-grid {
+      grid-template-columns: 1fr;
+    }
+    .product-card { border-right: none; }
+    .story {
+      grid-template-columns: 1fr;
+    }
+    .story-left { border-right: none; border-bottom: var(--border); }
+    .story-right { height: 240px; }
+    .stats-bar {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .stat:nth-child(2n) { border-right: none; }
+    .contact {
+      grid-template-columns: 1fr;
+    }
+    .contact-left { border-right: none; border-bottom: var(--border); }
+    nav { justify-content: center; }
+    .nav-links { justify-content: center; }
+  }
+
+  @media (max-width: 480px) {
+    .stats-bar { grid-template-columns: 1fr; }
+    .stat { border-right: none; border-bottom: var(--border); }
+    .stat:last-child { border-bottom: none; }
+    .newsletter-form { flex-direction: column; }
+    .newsletter-form button { margin-left: 0; margin-top: -3px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-bar span { animation: none; }
+    .btn { transition: none; }
+    .btn:hover { transform: none; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MARQUEE -->
+<div class="marquee-bar" aria-hidden="true">
+  <span>
+    &nbsp;☕ 100% DIRECT TRADE &nbsp;│&nbsp; SINGLE ORIGIN &nbsp;│&nbsp; ROASTED TO ORDER &nbsp;│&nbsp; NO BULLSHIT COFFEE &nbsp;│&nbsp;
+    ☕ 100% DIRECT TRADE &nbsp;│&nbsp; SINGLE ORIGIN &nbsp;│&nbsp; ROASTED TO ORDER &nbsp;│&nbsp; NO BULLSHIT COFFEE &nbsp;│&nbsp;
+  </span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">BRUTAL<span>BEANS</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">产品</a></li>
+    <li><a href="#story">故事</a></li>
+    <li><a href="#contact">联系</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">EST. 2024 · 深圳</span>
+    <h1>
+      <span class="strike">精致</span><br>
+      <span class="acid">粗野</span><br>
+      咖啡
+    </h1>
+    <p class="hero-sub">
+      去他的第三波精品咖啡浪潮。我们只做一件事——把最好的豆子用最粗暴的方式呈现给你。不装腔，不作势，好喝就完事了。
+    </p>
+    <a href="#products" class="btn">查看产品 →</a>
+  </div>
+  <div class="hero-right">
+    <span class="giant-text" aria-hidden="true">BEANS</span>
+    <span class="coffee-cup">☕</span>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-header">
+    <span class="num">01</span>
+    <h2>核心产品</h2>
+    <span class="line" aria-hidden="true"></span>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-visual">
+        <div class="bg-pattern"></div>
+        🫘
+      </div>
+      <div class="product-info">
+        <div class="product-name">Sledgehammer 深烘</div>
+        <p class="product-desc">埃塞俄比亚 耶加雪菲 · 深度烘焙。烟熏、黑巧克力、焦糖。一拳打醒你的早晨。</p>
+        <span class="product-price">¥128 / 250g</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-visual">
+        <div class="bg-pattern"></div>
+        ⚡
+      </div>
+      <div class="product-info">
+        <div class="product-name">Concrete 冷萃液</div>
+        <p class="product-desc">哥伦比亚 蕙兰 · 20小时冰滴。黑莓、柑橘、可可。像混凝土一样扎实的口感。</p>
+        <span class="product-price">¥98 / 6瓶</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-visual">
+        <div class="bg-pattern"></div>
+        🔥
+      </div>
+      <div class="product-info">
+        <div class="product-name">Rebar 意式拼配</div>
+        <p class="product-desc">巴西+危地马拉 · 中深烘焙。坚果、太妃糖、黑巧。钢筋般稳定的萃取表现。</p>
+        <span class="product-price">¥108 / 250g</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-visual">
+        <div class="bg-pattern"></div>
+        🧱
+      </div>
+      <div class="product-info">
+        <div class="product-name">Brut 挂耳包</div>
+        <p class="product-desc">肯尼亚 AA · 中浅烘焙。黑加仑、番茄、蜂蜜。随时随地，粗暴好喝。</p>
+        <span class="product-price">¥78 / 10袋</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-visual">
+        <div class="bg-pattern"></div>
+        💀
+      </div>
+      <div class="product-info">
+        <div class="product-name">Death Wish 超深烘</div>
+        <p class="product-desc">苏门答腊 曼特宁 · 极深烘焙。烟熏、香料、黑巧。咖啡因含量是普通咖啡的2倍。</p>
+        <span class="product-price">¥138 / 250g</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-visual">
+        <div class="bg-pattern"></div>
+        🎲
+      </div>
+      <div class="product-info">
+        <div class="product-name">Random 盲盒豆</div>
+        <p class="product-desc">每月随机单一产地 · 烘焙度随机。你永远不知道下一包是什么。赌徒专供。</p>
+        <span class="product-price">¥88 / 250g</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story" class="story">
+  <div class="story-left">
+    <h3>我们<span class="hl">厌倦了</span><br>咖啡圈的<br>装腔作势</h3>
+    <p>
+      2024年，三个在科技行业干了十年的咖啡疯子决定做点不一样的。没有大理石吧台，没有手冲壶的仪式感，没有"你喝出了什么风味"的灵魂拷问。<br><br>
+      我们直接从产地拿豆子，用工业级的设备烘焙，用最粗暴的包装送到你手上。好咖啡不需要解释——喝一口你就懂了。<br><br>
+      BRUTAL BEANS 是对整个精品咖啡行业的挑衅。我们相信咖啡应该回归本质：提神、好喝、不贵。
+    </p>
+    <div class="big-quote">F*CK<br>LATTE ART</div>
+  </div>
+  <div class="story-right">
+    <div class="stamp">NO BULLSHIT</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">12+</div>
+    <div class="stat-label">产地直采</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">48H</div>
+    <div class="stat-label">烘焙到发货</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">10K+</div>
+    <div class="stat-label">暴躁客户</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">0</div>
+    <div class="stat-label">废话</div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="contact-left">
+    <h3>找到我们</h3>
+    <div class="contact-item">
+      <span class="icon">📍</span>
+      <div>
+        <strong>线下门店</strong>
+        深圳市南山区科技园南路 108 号<br>Brutal Beans 旗舰店
+      </div>
+    </div>
+    <div class="contact-item">
+      <span class="icon">📧</span>
+      <div>
+        <strong>电子邮箱</strong>
+        hello@brutalbeans.cn
+      </div>
+    </div>
+    <div class="contact-item">
+      <span class="icon">📱</span>
+      <div>
+        <strong>微信公众号</strong>
+        BrutalBeans粗野咖啡
+      </div>
+    </div>
+    <div class="contact-item">
+      <span class="icon">🕐</span>
+      <div>
+        <strong>营业时间</strong>
+        周一至周五 7:30 - 21:00<br>
+        周末 8:30 - 22:00
+      </div>
+    </div>
+  </div>
+  <div class="contact-right">
+    <h3>订阅我们</h3>
+    <p style="margin-bottom:20px;font-size:0.85rem;line-height:1.7;">
+      每周一封邮件，没有废话，只有新豆上架通知和粗暴的咖啡知识。
+    </p>
+    <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('input').value=''; alert('订阅成功！（演示）');">
+      <input type="email" placeholder="输入你的邮箱" required aria-label="邮箱地址">
+      <button type="submit">订阅</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>&copy; 2026 BRUTAL BEANS. NO RIGHTS RESERVED.</span>
+  <div class="footer-links">
+    <a href="#">小红书</a>
+    <a href="#">Instagram</a>
+    <a href="#">Bilibili</a>
+  </div>
+</footer>
+
+</body>
+</html>
